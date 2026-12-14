@@ -14,8 +14,7 @@ c++ -std=c++17 -g -O0 -Wall -Wextra -pedantic tests.cpp job.cpp planner.cpp repo
 
 | № | Сценарій або назва тесту | Очікувано | Фактично до | Першопричина і виправлення | Результат після |
 | --- | --- | --- | --- | --- | --- |
-| 1 | test_cost_overflow | cost_micros=3'000'000'000 | -1294967296 
- | int overflow на ціні у рядку report.cpp:23. перед множенням треба дописати int64_t| 3'000'000'000 |
+| 1 | test_cost_overflow | cost_micros=3'000'000'000 | -1294967296 | int overflow на ціні у рядку report.cpp:23. перед множенням треба дописати int64_t| 3'000'000'000 |
 | 2 | test_urgent_job | 32 scheduled 31 defered | 32 defered 31 scheduled| planner.cpp:25 неправильна обробка urgent, треба знак > а не < | 32 scheduled 31 defered |
 | 3 | test_max_copyes | 41 scheduled | 41 invalid | порівнює з < 50 строго, а треба не строго(<=) у 5 рядку job.cpp | 41 scheduled |
 | 4 | test_duplex| 20 pages total | 15 pages | у job.cpp:10 неправильне округлення duplex. треба job.duplex ? (job.pages + 1) / 2 : job.pages і потім множити на copies | 20 pages |
