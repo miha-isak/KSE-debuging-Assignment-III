@@ -15,6 +15,9 @@ std::vector<Job> collect_valid(const std::vector<Job>& jobs,
         } else {
             plan.invalid.push_back(job.id);
             log_event(diagnostics, "WARN", "invalid_job", job.id, "reason=limits");
+            log_event(diagnostics, "DEBUG", "invalid_job", job.id, 
+                    "job.pages="+std::to_string(job.pages)
+                    +"; job.copies="+std::to_string(job.copies));
         }
     }
     return valid;
@@ -22,7 +25,7 @@ std::vector<Job> collect_valid(const std::vector<Job>& jobs,
 
 void prioritize(std::vector<Job>& jobs) {
     std::stable_sort(jobs.begin(), jobs.end(), [](const Job& left, const Job& right) {
-        return left.priority < right.priority;
+        return left.priority > right.priority;
     });
 }
 

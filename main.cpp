@@ -4,9 +4,7 @@
 #include <iostream>
 #include <string_view>
 #include <vector>
-
 namespace {
-
 struct Scenario {
     std::vector<Job> jobs;
     int sheet_budget;
